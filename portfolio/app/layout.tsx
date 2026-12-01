@@ -1,40 +1,28 @@
-import type { Metadata } from 'next';
-import { Outfit, DM_Sans, JetBrains_Mono } from 'next/font/google';
-import { ReactLenis } from 'lenis/react';
-
-import 'lenis/dist/lenis.css';
-import './globals.css';
-import Footer from '@/components/Footer';
-import ParticleBackground from '@/components/ParticleBackground';
-import ScrollProgressIndicator from '@/components/ScrollProgressIndicator';
-import StickyEmail from './_components/StickyEmail';
-import FloatingNavDock from '@/components/FloatingNavDock';
-import GuideBlob from '@/components/GuideBlob';
+import type { Metadata, Viewport } from 'next';
+import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
+import SiteShell from '@/components/portfolio/SiteShell';
 import LogRocketProvider from '@/components/LogRocketProvider';
+import './globals.css';
+import './editorial.css';
 
-const outfit = Outfit({
-    weight: ['400', '500', '600', '700', '800'],
-    style: 'normal',
+const hanken = Hanken_Grotesk({
     subsets: ['latin'],
-    variable: '--font-outfit',
+    variable: '--font-hanken',
     display: 'swap',
 });
 
-const dmSans = DM_Sans({
-    weight: ['400', '500', '600', '700'],
-    style: 'normal',
+const jetbrains = JetBrains_Mono({
+    weight: '400',
     subsets: ['latin'],
-    variable: '--font-dm-sans',
+    variable: '--font-jetbrains',
     display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-    weight: ['400', '500', '600', '700'],
-    style: 'normal',
-    subsets: ['latin'],
-    variable: '--font-jetbrains-mono',
-    display: 'swap',
-});
+export const viewport: Viewport = {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
     title: {
@@ -192,35 +180,16 @@ export default function RootLayout({
     };
 
     return (
-        <html lang="en" suppressHydrationWarning>
-            <head>
+        <html lang="en" className={`${hanken.variable} ${jetbrains.variable}`}>
+            <body>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(personSchema),
                     }}
                 />
-            </head>
-            <body
-                className={`${outfit.variable} ${dmSans.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[#FAF8F5] text-[#0A1317] selection:bg-[#0064E0] selection:text-white`}
-                suppressHydrationWarning
-            >
-                <ReactLenis
-                    root
-                    options={{
-                        lerp: 0.1,
-                        duration: 1.4,
-                    }}
-                >
-                    <main>{children}</main>
-                    <Footer />
-                    <ScrollProgressIndicator />
-                    <ParticleBackground />
-                    <StickyEmail />
-                    <FloatingNavDock />
-                    <GuideBlob />
-                    <LogRocketProvider />
-                </ReactLenis>
+                <SiteShell>{children}</SiteShell>
+                <LogRocketProvider />
             </body>
         </html>
     );

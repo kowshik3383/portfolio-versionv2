@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { trackEvent } from '@/lib/logrocket';
+import { PageHero } from '@/components/portfolio/Design';
 import {
     MapPin,
     Phone,
@@ -51,12 +52,15 @@ export default function ResumeClient() {
     };
 
     return (
-        <main className="min-h-screen bg-neutral-100 text-[#18181b] py-6 sm:py-10 px-2 sm:px-4 print:p-0 print:bg-white print:m-0">
+        <div className="resume-page">
+            <div className="print:hidden">
+                <PageHero title={<em>Résumé</em>} />
+            </div>
             {/* Top Toolbar (Hidden when printing) */}
-            <div className="max-w-[210mm] mx-auto mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 print:hidden px-2">
+            <div className="resume-toolbar max-w-[210mm] mx-auto mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 print:hidden px-2">
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-neutral-50 text-neutral-800 text-xs font-mono transition-colors border border-neutral-300 shadow-sm"
+                    className="editorial-chip"
                 >
                     <ArrowLeft size={14} />
                     <span>Return to Portfolio</span>
@@ -67,7 +71,7 @@ export default function ResumeClient() {
                         href="/resume.html"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-neutral-50 text-neutral-700 hover:text-neutral-900 border border-neutral-300 text-xs font-mono transition-colors shadow-sm"
+                        className="editorial-chip"
                     >
                         <span>Standalone View</span>
                         <ExternalLink size={12} />
@@ -77,7 +81,7 @@ export default function ResumeClient() {
                         href="/resume.html"
                         download="Kowshik-Valipireddy-Resume.html"
                         onClick={() => trackEvent('Resume Download HTML Clicked')}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-neutral-50 text-neutral-700 hover:text-neutral-900 border border-neutral-300 text-xs font-mono transition-colors shadow-sm"
+                        className="editorial-chip"
                     >
                         <Download size={13} />
                         <span>Download HTML</span>
@@ -87,7 +91,7 @@ export default function ResumeClient() {
                         href="/Kowshik-Valipireddy-Resume.pdf"
                         download="Kowshik-Valipireddy-Resume.pdf"
                         onClick={() => trackEvent('Resume Download PDF Clicked')}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-semibold text-xs tracking-wider uppercase transition-transform hover:scale-105 hover:bg-primary.hover shadow-md active:scale-95"
+                        className="btn"
                     >
                         <Download size={15} />
                         <span>Download PDF</span>
@@ -96,7 +100,7 @@ export default function ResumeClient() {
                     <button
                         onClick={handlePrint}
                         disabled={isPrinting}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-neutral-50 text-neutral-800 font-medium text-xs tracking-wider uppercase transition-all border border-neutral-300 shadow-sm active:scale-95 disabled:opacity-50"
+                        className="editorial-chip"
                     >
                         <Printer size={15} />
                         <span>{isPrinting ? 'Preparing...' : 'Print / Save PDF'}</span>
@@ -105,7 +109,7 @@ export default function ResumeClient() {
             </div>
 
             {/* Resume Sheet Container (Strict A4 single-page bounds) */}
-            <div className="resume-sheet max-w-[210mm] mx-auto bg-white border border-neutral-300 rounded-xl shadow-xl overflow-hidden print:border-none print:shadow-none print:rounded-none print:max-w-none print:w-full print:bg-white">
+            <div className="resume-sheet max-w-[210mm] mx-auto bg-white border border-neutral-300 rounded-[24px] overflow-hidden print:border-none print:shadow-none print:rounded-none print:max-w-none print:w-full print:bg-white">
                 <div className="p-7 sm:p-9 md:p-10 print:p-8 space-y-3.5 text-[10px] sm:text-[10.5px] leading-[1.34] text-[#27272a] font-sans">
                     
                     {/* Header */}
@@ -445,6 +449,6 @@ export default function ResumeClient() {
                     </section>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }
