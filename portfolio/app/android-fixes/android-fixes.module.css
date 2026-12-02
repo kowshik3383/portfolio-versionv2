@@ -209,7 +209,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 13cqw;
+    height: 11.5cqw;
     padding: 0 8%;
     font: 600 5.6cqw var(--f);
 }
@@ -238,7 +238,7 @@
     display: flex;
     align-items: center;
     gap: 5cqw;
-    height: 13cqw;
+    height: 11.8cqw;
     padding: 0 7%;
     color: #231b48;
     font-weight: 600;
@@ -251,8 +251,8 @@
 
 .mockForm {
     display: grid;
-    gap: 5.3cqw;
-    padding: 6.8cqw 7%;
+    gap: 3.1cqw;
+    padding: 4.6cqw 7%;
 }
 
 .profile {
@@ -265,8 +265,8 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 16cqw;
-    height: 16cqw;
+    width: 14cqw;
+    height: 14cqw;
     border-radius: 50%;
     color: var(--pur);
     background: var(--lav2);
@@ -282,7 +282,7 @@
 
 .mockInput {
     display: block;
-    padding: 4cqw 3.5cqw;
+    padding: 3.4cqw 3.5cqw;
     border: 1px solid #ded9ed;
     border-radius: 3.2cqw;
     background: #fff;
@@ -299,7 +299,7 @@
     inset: auto 7% 6%;
     display: grid;
     place-items: center;
-    height: 13cqw;
+    height: 12.5cqw;
     border-radius: 3.4cqw;
     color: white;
     background: var(--pur);
@@ -309,7 +309,7 @@
 }
 
 .phone[data-fixed='true'][data-keyboard='true'] .mockSave {
-    bottom: 39%;
+    bottom: 38.5%;
 }
 
 .keyboard {

@@ -113,7 +113,6 @@ export default function KeyboardFixDemo() {
                 <button
                     type="button"
                     className={styles.demoToggle}
-                    aria-pressed={keyboardOpen}
                     onClick={() => setKeyboardOpen((open) => !open)}
                 >
                     <Keyboard size={15} aria-hidden="true" />
