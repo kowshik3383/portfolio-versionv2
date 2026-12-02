@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Glow, PageHero } from '@/components/portfolio/Design';
+import { Glow } from '@/components/portfolio/Design';
 import { GENERAL_INFO } from '@/lib/data';
+import { ArrowUpRight, Keyboard, Smartphone, Terminal } from 'lucide-react';
+import KeyboardFixDemo from './KeyboardFixDemo';
+import styles from './android-fixes.module.css';
 
 const description =
     'React Native Android bug fixes from ₹5,000. Get help with broken screens, keyboard and layout issues, or failed APK builds.';
@@ -33,24 +36,45 @@ const emailUrl = `mailto:${GENERAL_INFO.email}?subject=${encodeURIComponent('Rea
 export default function AndroidFixesPage() {
     return (
         <>
-            <PageHero
-                title={
-                    <>
-                        Stuck on a React Native <em>Android bug?</em>
-                    </>
-                }
+            <section
+                className={styles.hero}
+                aria-labelledby="android-fixes-title"
             >
-                <p>
-                    I fix broken screens, keyboard and layout issues, and APK
-                    build failures. Small fixes start at ₹5,000.
-                </p>
-                <a className="btn" href={emailUrl}>
-                    Send me your issue ↗
-                </a>
-            </PageHero>
+                <div className={styles.heroGrid}>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}>
+                            React Native &amp; Expo
+                        </p>
+                        <h1 id="android-fixes-title">
+                            Stuck on an <em>Android bug?</em>
+                        </h1>
+                        <p className={styles.description}>
+                            I fix broken screens, keyboard and layout issues,
+                            and APK build failures.
+                        </p>
+                        <div className={styles.heroActions}>
+                            <a
+                                className={`btn ${styles.primaryButton}`}
+                                href={emailUrl}
+                            >
+                                Send me your issue{' '}
+                                <ArrowUpRight size={17} aria-hidden="true" />
+                            </a>
+                            <span className={styles.price}>
+                                From <strong>₹5,000</strong>
+                            </span>
+                        </div>
+                    </div>
+                    <KeyboardFixDemo />
+                </div>
+            </section>
             <div className="page-wrap service-page">
                 <section className="service-types" aria-label="Types of fixes">
                     <article className="c k">
+                        <Smartphone
+                            className={styles.serviceIcon}
+                            aria-hidden="true"
+                        />
                         <h2>Broken screens</h2>
                         <p>
                             Login links that do nothing, navigation that gets
@@ -59,6 +83,10 @@ export default function AndroidFixesPage() {
                         </p>
                     </article>
                     <article className="c l">
+                        <Keyboard
+                            className={styles.serviceIcon}
+                            aria-hidden="true"
+                        />
                         <h2>Keyboard and layout</h2>
                         <p>
                             Save buttons hidden by the keyboard, controls under
@@ -67,6 +95,10 @@ export default function AndroidFixesPage() {
                         </p>
                     </article>
                     <article className="c p">
+                        <Terminal
+                            className={styles.serviceIcon}
+                            aria-hidden="true"
+                        />
                         <h2>APK build failures</h2>
                         <p>
                             Failed builds in GitHub Actions, Expo EAS, or
