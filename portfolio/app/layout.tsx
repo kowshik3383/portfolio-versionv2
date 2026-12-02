@@ -1,33 +1,28 @@
-import type { Metadata } from 'next';
-import { Anton, Roboto } from 'next/font/google';
-import { ReactLenis } from 'lenis/react';
-
-import 'lenis/dist/lenis.css';
+import type { Metadata, Viewport } from 'next';
+import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
+import SiteShell from '@/components/portfolio/SiteShell';
+import LogRocketProvider from '@/components/LogRocketProvider';
 import './globals.css';
-import Footer from '@/components/Footer';
-import Preloader from '../components/Preloader';
-import ParticleBackground from '@/components/ParticleBackground';
-import ScrollProgressIndicator from '@/components/ScrollProgressIndicator';
-import StickyEmail from './_components/StickyEmail';
-import FloatingNavDock from '@/components/FloatingNavDock';
+import './editorial.css';
 
-const antonFont = Anton({
+const hanken = Hanken_Grotesk({
+    subsets: ['latin'],
+    variable: '--font-hanken',
+    display: 'swap',
+});
+
+const jetbrains = JetBrains_Mono({
     weight: '400',
-    style: 'normal',
     subsets: ['latin'],
-    variable: '--font-anton',
+    variable: '--font-jetbrains',
     display: 'swap',
-    preload: true,
 });
 
-const robotoFlex = Roboto({
-    weight: ['400', '500', '700'],
-    style: 'normal',
-    subsets: ['latin'],
-    variable: '--font-roboto-flex',
-    display: 'swap',
-    preload: true,
-});
+export const viewport: Viewport = {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
     title: {
@@ -185,34 +180,16 @@ export default function RootLayout({
     };
 
     return (
-        <html lang="en" suppressHydrationWarning>
-            <head>
+        <html lang="en" className={`${hanken.variable} ${jetbrains.variable}`}>
+            <body>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(personSchema),
                     }}
                 />
-            </head>
-            <body
-                className={`${antonFont.variable} ${robotoFlex.variable} antialiased bg-[#FAF8F5] text-[#191715]`}
-                suppressHydrationWarning
-            >
-                <ReactLenis
-                    root
-                    options={{
-                        lerp: 0.1,
-                        duration: 1.4,
-                    }}
-                >
-                    <main>{children}</main>
-                    <Footer />
-                    <Preloader />
-                    <ScrollProgressIndicator />
-                    <ParticleBackground />
-                    <StickyEmail />
-                    <FloatingNavDock />
-                </ReactLenis>
+                <SiteShell>{children}</SiteShell>
+                <LogRocketProvider />
             </body>
         </html>
     );
