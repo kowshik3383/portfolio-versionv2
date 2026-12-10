@@ -101,16 +101,17 @@ const ProjectList = () => {
             return;
         }
 
-        setSelectedProject(slug);
+        const project = PROJECTS.find((entry) => entry.slug === slug);
+        setSelectedProject(project?.thumbnail ? slug : null);
     };
 
     return (
         <section className="relative py-20 sm:py-28 overflow-hidden border-t border-[#E8E3DA] bg-[#FAF8F5]" id="selected-projects">
             <div className="container relative z-10">
                 <div className="mb-14">
-                    <SectionTitle badge="FEATURED WORK" title="SELECTED PRODUCTION SYSTEMS" />
+                    <SectionTitle badge="FEATURED WORK" title="SELECTED PROJECTS" />
                     <p className="font-mono text-xs uppercase tracking-widest text-[#68645E] -mt-5">
-                        Shipped web platforms, cross-platform mobile apps &amp; developer tools
+                        Web platforms, mobile apps &amp; developer tools
                     </p>
                 </div>
 
@@ -122,10 +123,10 @@ const ProjectList = () => {
                         >
                             {/* Image container with border and shadow */}
                             <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl ring-1 ring-[#E8E3DA] bg-white">
-                                {PROJECTS.map((project) => (
+                                {PROJECTS.map((project) => project.thumbnail && (
                                     <Image
                                         src={project.thumbnail}
-                                        alt={`${project.title} live showcase`}
+                                        alt={`${project.title} project screenshot`}
                                         width={400}
                                         height={533}
                                         sizes="(max-width: 1200px) 280px, 380px"

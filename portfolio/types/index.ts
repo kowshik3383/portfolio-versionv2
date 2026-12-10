@@ -29,12 +29,15 @@ export interface IProject {
     role?: string;
     tags?: string[];
     techStack: string[];
-    thumbnail: string;
+    thumbnail?: string;
     longThumbnail?: string;
     images: string[];
     link: string;
     liveUrl: string;
     sourceCode?: string;
+    category?: string;
+    linkLabel?: string;
+    engineeringDecision?: string;
     details?: {
         overview: string;
         features: string[];

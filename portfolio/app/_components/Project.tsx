@@ -13,7 +13,6 @@ interface Props {
 }
 
 const PROJECT_METRIC_BADGE: Record<string, string> = {
-    'figma-to-code-plugin': 'Published on Figma Community · 100% Offline & Private',
     'ai-technical-interviewer': 'Real-Time Voice Streaming · Multi-Language Sandboxing',
     'healthtrack-analytics-platform': 'Optimistic UI · Instant Habit Logging',
     'antique-journal-ai-sanctuary': 'Zero-Knowledge Encryption · Semantic Memory',
@@ -23,8 +22,10 @@ const Project = ({ index, project, onMouseEnter }: Props) => {
     const isMobileProject =
         project.slug.includes('react-native') ||
         project.title.toLowerCase().includes('react native') ||
-        project.title.toLowerCase().includes('mobile');
+        project.title.toLowerCase().includes('mobile') ||
+        project.techStack.includes('React Native');
     const targetUrl = project.liveUrl || project.link;
+    const linkLabel = project.linkLabel || 'Live Preview';
     const metricBadge = PROJECT_METRIC_BADGE[project.slug];
 
     return (
@@ -33,13 +34,13 @@ const Project = ({ index, project, onMouseEnter }: Props) => {
             onMouseEnter={() => onMouseEnter(project.slug)}
         >
             {/* Mobile Thumbnail Card */}
-            {targetUrl ? (
+            {project.thumbnail && (targetUrl ? (
                 <a
                     href={targetUrl}
                     target="_blank"
                     rel="noreferrer noopener"
                     className="md:hidden block mb-5 rounded-2xl overflow-hidden border border-[#E8E3DA] aspect-[16/9] relative group/img cursor-pointer shadow-xs"
-                    aria-label={`Open ${project.title} live product`}
+                    aria-label={`${project.title} · ${linkLabel}`}
                 >
                     <Image
                         src={project.thumbnail}
@@ -64,7 +65,7 @@ const Project = ({ index, project, onMouseEnter }: Props) => {
                         loading="lazy"
                     />
                 </div>
-            )}
+            ))}
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-3">
@@ -74,7 +75,7 @@ const Project = ({ index, project, onMouseEnter }: Props) => {
                         </span>
                         <span className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#0064E0] px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200">
                             {isMobileProject ? <Smartphone size={11} /> : <Globe size={11} />}
-                            <span>{isMobileProject ? 'Mobile App' : 'Web Platform'}</span>
+                            <span>{project.category || (isMobileProject ? 'Mobile App' : 'Web Platform')}</span>
                         </span>
                         {metricBadge && (
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-800 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80">
@@ -131,7 +132,7 @@ const Project = ({ index, project, onMouseEnter }: Props) => {
                             rel="noreferrer noopener"
                             className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0064E0] hover:bg-[#0052B3] text-white text-xs font-medium transition-all shadow-xs"
                         >
-                            <span>Live Preview</span>
+                            <span>{linkLabel}</span>
                             <ArrowUpRight size={13} />
                         </a>
                     )}
