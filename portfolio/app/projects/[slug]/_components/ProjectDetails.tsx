@@ -20,7 +20,10 @@ const ProjectDetails = ({ project }: Props) => {
     const isMobileProject =
         project.slug.includes('react-native') ||
         project.title.toLowerCase().includes('react native') ||
-        project.title.toLowerCase().includes('mobile');
+        project.title.toLowerCase().includes('mobile') ||
+        project.techStack.includes('React Native');
+    const externalUrl = project.liveUrl || (project.linkLabel ? project.link : '');
+    const linkLabel = project.linkLabel || 'Live Preview';
 
     useGSAP(
         () => {
@@ -64,7 +67,7 @@ const ProjectDetails = ({ project }: Props) => {
                     <div className="flex items-center gap-3">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-700 text-xs font-mono font-medium">
                             {isMobileProject ? <Smartphone size={13} /> : <Globe size={13} />}
-                            <span>{isMobileProject ? 'React Native Mobile Case Study' : 'Web Platform Case Study'}</span>
+                            <span>{project.category || (isMobileProject ? 'React Native Mobile Case Study' : 'Web Platform Case Study')}</span>
                         </span>
                         {project.year && (
                             <span className="text-xs font-mono text-neutral-500">
@@ -79,14 +82,14 @@ const ProjectDetails = ({ project }: Props) => {
                         </h1>
 
                         <div className="flex flex-wrap items-center gap-3 shrink-0">
-                            {project.liveUrl && (
+                            {externalUrl && (
                                 <a
-                                    href={project.liveUrl}
+                                    href={externalUrl}
                                     target="_blank"
                                     rel="noreferrer noopener"
                                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-semibold text-xs tracking-wide uppercase transition-all hover:bg-primary.hover shadow-md"
                                 >
-                                    <span>Live Preview</span>
+                                    <span>{linkLabel}</span>
                                     <ExternalLink size={14} />
                                 </a>
                             )}
@@ -157,76 +160,83 @@ const ProjectDetails = ({ project }: Props) => {
                     <div className="text-base sm:text-lg text-neutral-700 font-light leading-relaxed space-y-4 markdown-text">
                         {parse(project.description)}
                     </div>
+                    {project.engineeringDecision && (
+                        <div className="space-y-2">
+                            <h3 className="text-lg font-semibold text-neutral-900">Engineering decision</h3>
+                            <p className="text-base leading-relaxed text-neutral-700">{project.engineeringDecision}</p>
+                        </div>
+                    )}
                 </div>
 
-                {/* Visual Artifacts / Gallery */}
-                <div className="case-fade space-y-8 pt-6">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <h2 className="text-2xl font-anton text-neutral-900 tracking-wide uppercase">
-                            Interface &amp; Visual Showcase
-                        </h2>
-                        {project.liveUrl && (
-                            <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-600 hover:text-cyan-700 transition-colors"
-                            >
-                                <span>Open Live Product</span>
-                                <ExternalLink size={13} />
-                            </a>
-                        )}
-                    </div>
+                {project.images.length > 0 && (
+                    <div className="case-fade space-y-8 pt-6">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <h2 className="text-2xl font-anton text-neutral-900 tracking-wide uppercase">
+                                Interface &amp; Visual Showcase
+                            </h2>
+                            {project.liveUrl && (
+                                <a
+                                    href={project.liveUrl}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-600 hover:text-cyan-700 transition-colors"
+                                >
+                                    <span>Open Live Product</span>
+                                    <ExternalLink size={13} />
+                                </a>
+                            )}
+                        </div>
 
-                    <div className="space-y-6">
-                        {project.images.map((image, idx) => {
-                            const targetUrl = project.liveUrl || project.link;
-                            return (
-                                <div key={image} className="relative">
-                                    {targetUrl ? (
-                                        <a
-                                            href={targetUrl}
-                                            target="_blank"
-                                            rel="noreferrer noopener"
-                                            className="group relative block w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-neutral-200 bg-white shadow-md cursor-pointer"
-                                            title={`Open ${project.title} live product`}
-                                        >
-                                            <Image
-                                                src={image}
-                                                alt={`${project.title} screenshot ${idx + 1}`}
-                                                fill
-                                                sizes="(max-width: 1024px) 100vw, 900px"
-                                                className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                                            />
+                        <div className="space-y-6">
+                            {project.images.map((image, idx) => {
+                                const targetUrl = project.liveUrl || project.link;
+                                return (
+                                    <div key={image} className="relative">
+                                        {targetUrl ? (
+                                            <a
+                                                href={targetUrl}
+                                                target="_blank"
+                                                rel="noreferrer noopener"
+                                                className="group relative block w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-neutral-200 bg-white shadow-md cursor-pointer"
+                                                title={`${project.title} · ${linkLabel}`}
+                                            >
+                                                <Image
+                                                    src={image}
+                                                    alt={`${project.title} screenshot ${idx + 1}`}
+                                                    fill
+                                                    sizes="(max-width: 1024px) 100vw, 900px"
+                                                    className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                                                />
 
-                                            {/* Hover banner */}
-                                            <div className="absolute inset-0 bg-neutral-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                                                <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/95 backdrop-blur-md text-neutral-900 border border-neutral-200 text-xs font-mono tracking-wide shadow-xl group-hover:scale-105 transition-transform">
-                                                    <span>Open Live Product</span>
-                                                    <ExternalLink size={14} className="text-cyan-600" />
-                                                </span>
+                                                {/* Hover banner */}
+                                                <div className="absolute inset-0 bg-neutral-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                                                    <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/95 backdrop-blur-md text-neutral-900 border border-neutral-200 text-xs font-mono tracking-wide shadow-xl group-hover:scale-105 transition-transform">
+                                                        <span>{linkLabel}</span>
+                                                        <ExternalLink size={14} className="text-cyan-600" />
+                                                    </span>
+                                                </div>
+
+                                                <div className="absolute top-4 right-4 p-3 rounded-xl bg-white/90 backdrop-blur-md text-neutral-800 border border-neutral-200 group-hover:bg-primary group-hover:text-white transition-colors shadow-sm">
+                                                    <ExternalLink size={16} />
+                                                </div>
+                                            </a>
+                                        ) : (
+                                            <div className="group relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-neutral-200 bg-white shadow-md">
+                                                <Image
+                                                    src={image}
+                                                    alt={`${project.title} screenshot ${idx + 1}`}
+                                                    fill
+                                                    sizes="(max-width: 1024px) 100vw, 900px"
+                                                    className="object-cover object-top"
+                                                />
                                             </div>
-
-                                            <div className="absolute top-4 right-4 p-3 rounded-xl bg-white/90 backdrop-blur-md text-neutral-800 border border-neutral-200 group-hover:bg-primary group-hover:text-white transition-colors shadow-sm">
-                                                <ExternalLink size={16} />
-                                            </div>
-                                        </a>
-                                    ) : (
-                                        <div className="group relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-neutral-200 bg-white shadow-md">
-                                            <Image
-                                                src={image}
-                                                alt={`${project.title} screenshot ${idx + 1}`}
-                                                fill
-                                                sizes="(max-width: 1024px) 100vw, 900px"
-                                                className="object-cover object-top"
-                                            />
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
         </section>
     );
