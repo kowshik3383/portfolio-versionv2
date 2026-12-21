@@ -103,7 +103,7 @@ Directly implements the Astryx system templates:
 
 ## 2. Design Tokens Specification
 
-The design tokens are centralized in [`tokens.css`](file:///C:/Users/saipr/portfolio-versionv2/portfolio/tokens.css) and wired into Tailwind CSS via [`globals.css`](file:///C:/Users/saipr/portfolio-versionv2/portfolio/app/globals.css) and [`tailwind.config.ts`](file:///C:/Users/saipr/portfolio-versionv2/portfolio/tailwind.config.ts).
+The design tokens are centralized in [`tokens.css`](portfolio/tokens.css) and wired into Tailwind CSS via [`globals.css`](portfolio/app/globals.css) and [`tailwind.config.ts`](portfolio/tailwind.config.ts).
 
 ### 2.1 Color Palette Tokens
 
