@@ -3,56 +3,20 @@ import { Fragment } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArticleRow, Glow, RoundLink } from '@/components/portfolio/Design';
+import { getAllBlogs } from '@/lib/blogs';
 import HomeMotion from './_components/HomeMotion';
 
 const intro =
-    'I’ve spent two years shipping health, AI and developer-tool products to 20k+ users with Next.js 15, React 19, React Native, Node.js and PostgreSQL. Every decision is measured against frame budgets and deterministic state.';
+    'I’ve spent two years shipping health, AI, and developer-tool products across web and mobile with Next.js, React Native, Node.js, and PostgreSQL.';
 
 export default function Home() {
+    const latestArticles = getAllBlogs().slice(0, 3);
     return (
         <div className="home-reference">
             <HomeMotion />
             <header className="hero" id="home-hero">
                 <h1>
-                    <span className="ln">
-                        <span>
-                            Building <em>apps</em> that
-                        </span>
-                    </span>
-                    <span className="ln">
-                        <span>
-                            feel instant{' '}
-                            <span className="pill">
-                                <u aria-hidden="true">(</u>
-                                <span className="av">
-                                    <Image
-                                        src="/kowshik-valipireddy.png"
-                                        width={34}
-                                        height={34}
-                                        alt="Kowshik Valipireddy"
-                                    />
-                                    <Image
-                                        src="/logo/react-native.svg"
-                                        width={34}
-                                        height={34}
-                                        alt=""
-                                    />
-                                    <Image
-                                        src="/logo/next.png"
-                                        width={34}
-                                        height={34}
-                                        alt=""
-                                    />
-                                </span>
-                                <span>
-                                    I’m a{' '}
-                                    <b>full-stack & React Native engineer</b>{' '}
-                                    shipping web and mobile products.
-                                </span>
-                                <u aria-hidden="true">)</u>
-                            </span>
-                        </span>
-                    </span>
+                    Kowshik Valipireddy, Full Stack &amp; React Native Engineer
                 </h1>
                 <div className="gc intro">
                     <Glow />
@@ -63,28 +27,21 @@ export default function Home() {
                             </Fragment>
                         ))}
                     </p>
-                    <RoundLink href="#contact" label="Send a request" />
+                    <RoundLink href="#contact" label="Get in touch" />
                     <div className="stats">
                         <div>
-                            <b data-n="120">
-                                <span>120</span>
-                                <sup>fps</sup>
+                            <b data-n="2">
+                                <span>2</span>
+                                <sup>+</sup>
                             </b>
-                            <small>native React Native</small>
-                        </div>
-                        <div>
-                            <b data-n="20">
-                                <span>20</span>
-                                <sup>k+</sup>
-                            </b>
-                            <small>app users</small>
+                            <small>years in production</small>
                         </div>
                         <div>
                             <b data-n="30">
                                 <span>30</span>
                                 <sup>+</sup>
                             </b>
-                            <small>Next.js landing pages</small>
+                            <small>Next.js pages shipped</small>
                         </div>
                         <div>
                             <b data-n="1.5" data-d="1">
@@ -93,15 +50,16 @@ export default function Home() {
                             </b>
                             <small>Figma plugin installs</small>
                         </div>
+                        <div>
+                            <b data-n="4">
+                                <span>4</span>
+                            </b>
+                            <small>live products &amp; tools</small>
+                        </div>
                     </div>
                 </div>
             </header>
 
-            <div className="mqw" aria-hidden="true">
-                <div className="mq" data-d="1">
-                    Selected work <b>→</b> Selected work <b>→</b> Selected work
-                </div>
-            </div>
             <section className="bento" id="work" aria-label="Selected work">
                 <article className="c k">
                     <div>
@@ -233,73 +191,67 @@ export default function Home() {
                 </article>
             </section>
             <div className="cta">
-                <h3>Which project do you have in mind?</h3>
+                <h3>Have a product or role in mind?</h3>
                 <p>
-                    Tell me what you’re building and I’ll reply as soon as I
-                    can.
+                    Tell me what you’re building and I’ll get back to you
+                    within a day.
                 </p>
                 <a className="btn" href="#contact">
-                    Send a request ↗
+                    Get in touch ↗
                 </a>
-                <Link className="service-link" href="/android-fixes">
-                    Hire me for an Android fix ↗
+                <Link className="service-link" href="/lab">
+                    Explore Interactive Lab ↗
                 </Link>
             </div>
 
-            <section className="pin" id="speed">
+            <section className="pin" id="why-kowshik" aria-label="Why hire Kowshik">
                 <div className="stick">
                     <div className="blob" aria-hidden="true"></div>
                     <div className="bt">
                         <h2>
-                            <span>Fast</span> by design,
+                            <span>One engineer</span>
                             <br />
-                            measured in
+                            who ships web, mobile
                             <br />
-                            milliseconds.
+                            &amp; AI end-to-end.
                         </h2>
                     </div>
                     <div
                         className="gl"
                         style={{ '--x': '-70px' } as CSSProperties}
                     >
-                        <b>&lt;25</b>
+                        <b>2+</b>
                         <span>
-                            ms p95 database latency on PostgreSQL with
-                            PgBouncer.
+                            years shipping production Next.js, React Native &amp;
+                            Node.js apps — from UI to App Store.
                         </span>
                     </div>
                     <div
                         className="gl"
                         style={{ '--x': '70px' } as CSSProperties}
                     >
-                        <b>0.000</b>
+                        <b>1.5k+</b>
                         <span>
-                            layout shift across landing pages, with 100% Core
-                            Web Vitals.
+                            Figma plugin installs &amp; 30+ Next.js pages
+                            shipped in production.
                         </span>
                     </div>
                 </div>
             </section>
 
-            <div className="mqw" aria-hidden="true">
-                <div className="mq" data-d="-1">
-                    Experience <span className="sm"></span> Experience{' '}
-                    <span className="sm"></span> Experience
-                </div>
-            </div>
-            <section className="bento" id="experience" aria-label="Experience">
+            <section className="bento" id="experience" aria-label="Work experience">
                 <article className="c k">
                     <div>
-                        <small>( 01 ) Apr 2025 – now</small>
+                        <small>Apr 2025 – Present</small>
                     </div>
                     <div>
                         <h3>
                             Tap Health
                             <br />
-                            Full Stack & Mobile
+                            Full Stack &amp; Mobile Developer
                         </h3>
                         <p>
-                            Shipped glucose tracking, meal logging and
+                            Shipped glucose tracking, meal logging, and
                             multi-step onboarding in React Native and Next.js,
                             plus 30+ landing pages and analytics funnels.
                         </p>
@@ -307,45 +259,47 @@ export default function Home() {
                 </article>
                 <article className="c g1" data-px=".1">
                     <div>
-                        <small>( 02 ) Sep 2024 – Apr 2025</small>
+                        <small>Sep 2024 – Apr 2025</small>
                     </div>
                     <div>
                         <h3>
                             ZarvisGenix
                             <br />
-                            Full Stack & React Native
+                            Full Stack &amp; React Native Developer
                         </h3>
                         <p>
-                            Built doctor portals, HR platforms and an AI
-                            speech-to-text pipeline with React, Node.js and
-                            PostgreSQL, and pitched the architecture to
-                            investors.
+                            Built doctor portals, HR platforms, and an AI
+                            speech-to-text pipeline with React, Node.js, and
+                            PostgreSQL from scratch.
                         </p>
                     </div>
                 </article>
+            </section>
+
+            <section className="bento" id="stack" aria-label="Core stack">
                 <article className="c l">
                     <div>
-                        <small>( 03 ) Front end & mobile</small>
+                        <small>Web &amp; Mobile</small>
                     </div>
                     <div>
-                        <h3>Web & mobile toolchain</h3>
+                        <h3>Frontend &amp; Native</h3>
                         <p>
                             React, Next.js, TypeScript, React Native, Expo,
-                            Tailwind CSS, GSAP, Framer Motion, Redux and
+                            Tailwind CSS, GSAP, Framer Motion, Redux, and
                             Zustand.
                         </p>
                     </div>
                 </article>
                 <article className="c p" data-px=".1">
                     <div>
-                        <small>( 04 ) Back end & delivery</small>
+                        <small>APIs &amp; Delivery</small>
                     </div>
                     <div>
-                        <h3>Backend & release</h3>
+                        <h3>Backend &amp; Release</h3>
                         <p>
                             Node.js, NestJS, Express, PostgreSQL, MongoDB,
-                            MySQL, Prisma, Docker, AWS, Vercel and EAS builds
-                            for the App Store and Google Play.
+                            Prisma, Docker, AWS, Vercel, and EAS builds for
+                            the App Store and Google Play.
                         </p>
                     </div>
                 </article>
@@ -358,23 +312,24 @@ export default function Home() {
                         ...
                     </span>
                 </h2>
-                <ArticleRow
-                    slug="mastering-gsap-nextjs-scroll-animations"
-                    meta="( 01 ) Feb 24, 2026 / 9 min read"
-                    title="Mastering GSAP in Next.js 15 and React 19: 60fps scroll animations with zero jitter."
-                />
-                <ArticleRow
-                    slug="how-i-built-figma-to-code-plugin"
-                    meta="( 02 ) Feb 20, 2026 / 10 min read"
-                    title="How I built a 100% offline Figma-to-Code plugin for React, Tailwind CSS and Next.js."
-                />
-                <ArticleRow
-                    slug="architecting-realtime-voice-ai-interviewer"
-                    meta="( 03 ) Feb 17, 2026 / 11 min read"
-                    title="Architecting a real-time voice AI interviewer with WebSockets and Monaco Editor."
-                />
+                {latestArticles.map((post, idx) => {
+                    const num = String(idx + 1).padStart(2, '0');
+                    const dateStr = new Date(post.publishedAt).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                    });
+                    return (
+                        <ArticleRow
+                            key={post.slug}
+                            slug={post.slug}
+                            meta={`( ${num} ) ${dateStr} / ${post.readingTime}`}
+                            title={post.title}
+                        />
+                    );
+                })}
                 <Link className="editorial-link" href="/blog">
-                    View all articles ↗
+                    View all {getAllBlogs().length} articles ↗
                 </Link>
             </section>
         </div>

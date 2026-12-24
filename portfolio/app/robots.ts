@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
                 allow: '/',
             },
         ],
-        sitemap: 'https://kowshik-valipireddy.pages.dev/sitemap.xml',
+        sitemap: 'https://kowshikvalipireddy.site/sitemap.xml',
     };
 }

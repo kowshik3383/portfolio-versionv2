@@ -6,25 +6,14 @@ export const metadata: Metadata = {
     title: 'Engineering Blog - Kowshik Valipireddy | Full Stack, React Native & AI Architecture',
     description:
         'Technical articles, architecture guides, and tutorials on Next.js 15, React Native (iOS & Android), AI Agent Engineering, PostgreSQL & Prisma, Web Performance, and 60fps Animations by Kowshik Valipireddy.',
-    keywords: [
-        'Next.js 15 Blog',
-        'React Native Blog',
-        'Mobile App Architecture',
-        'Full Stack Developer Blog',
-        'AI Agent Architecture',
-        'React 19 Server Components',
-        'Web Performance SEO',
-        'PostgreSQL Prisma Optimization',
-        'Kowshik Valipireddy Articles',
-    ],
     alternates: {
-        canonical: 'https://kowshik-valipireddy.pages.dev/blog',
+        canonical: 'https://kowshikvalipireddy.site/blog',
     },
     openGraph: {
         title: 'Engineering Blog - Kowshik Valipireddy',
         description:
             'Technical articles on Next.js 15, Full Stack Architecture, AI Agent workflows, and Core Web Vitals.',
-        url: 'https://kowshik-valipireddy.pages.dev/blog',
+        url: 'https://kowshikvalipireddy.site/blog',
         siteName: 'Kowshik Valipireddy Portfolio',
         type: 'website',
         images: [
@@ -59,17 +48,17 @@ export default function BlogPage() {
         name: 'Kowshik Valipireddy - Engineering Blog',
         description:
             'Technical articles, architectural deep dives, and tutorials on modern web engineering.',
-        url: 'https://kowshik-valipireddy.pages.dev/blog',
+        url: 'https://kowshikvalipireddy.site/blog',
         author: {
             '@type': 'Person',
             name: 'Kowshik Valipireddy',
-            url: 'https://kowshik-valipireddy.pages.dev',
+            url: 'https://kowshikvalipireddy.site',
         },
         hasPart: posts.map((post) => ({
             '@type': 'BlogPosting',
             headline: post.title,
             description: post.excerpt,
-            url: `https://kowshik-valipireddy.pages.dev/blog/${post.slug}`,
+            url: `https://kowshikvalipireddy.site/blog/${post.slug}`,
             datePublished: post.publishedAt,
             author: {
                 '@type': 'Person',

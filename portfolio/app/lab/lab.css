@@ -1,0 +1,388 @@
+.lab-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 8.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
+}
+
+.lab-hero {
+    margin-bottom: 3rem;
+}
+
+.lab-kicker {
+    display: inline-block;
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c084fc;
+    margin-bottom: 0.5rem;
+}
+
+.lab-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 0 0 1rem;
+}
+
+.lab-hero p {
+    max-width: 65ch;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.lab-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.lab-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.lab-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.lab-card-head h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+}
+
+.lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.lab-pill {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-family: var(--font-jetbrains), monospace;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lab-pill:hover {
+    border-color: rgba(192, 132, 252, 0.6);
+    color: #fff;
+}
+
+.lab-pill.active {
+    background: #c084fc;
+    border-color: #c084fc;
+    color: #09090b;
+    font-weight: 600;
+}
+
+.lab-pill.active.warn {
+    background: #fb7185;
+    border-color: #fb7185;
+}
+
+.lab-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.lab-metric {
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lab-metric small {
+    display: block;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.75rem;
+    margin-bottom: 0.2rem;
+}
+
+.lab-metric strong {
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 1.25rem;
+}
+
+.lab-metric strong.ok { color: #4ade80; }
+.lab-metric strong.bad { color: #fb7185; }
+
+.lab-stage {
+    position: relative;
+    height: 112px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 20% 20%, rgba(192, 132, 252, 0.12), rgba(0, 0, 0, 0.45));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.lab-orb {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    will-change: transform;
+}
+
+.lab-orb.optimized {
+    background: linear-gradient(135deg, #c084fc, #38bdf8);
+    color: #09090b;
+    box-shadow: 0 8px 28px rgba(192, 132, 252, 0.4);
+}
+
+.lab-orb.janky {
+    background: linear-gradient(135deg, #fb7185, #f97316);
+    color: #09090b;
+}
+
+.lab-bars {
+    height: 44px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin-bottom: 0.75rem;
+}
+
+.lab-bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.2s ease;
+}
+
+.lab-bar.ok { background: rgba(74, 222, 128, 0.7); }
+.lab-bar.bad { background: rgba(251, 113, 133, 0.85); }
+
+.lab-note {
+    margin: 0;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.figma-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.4fr);
+    gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .figma-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.figma-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.figma-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.figma-range {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.figma-inputs {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.figma-inputs input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+.figma-output {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.figma-canvas {
+    padding: 1.25rem;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.figma-preview {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(24, 24, 27, 0.92);
+    color: #fff;
+}
+
+.figma-preview p {
+    margin: 0.2rem 0 0;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.figma-btn {
+    border-radius: 999px;
+    background: #c084fc;
+    color: #09090b;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.figma-code {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: #e9d5ff;
+    overflow-x: auto;
+}
+
+.steal-head {
+    margin-bottom: 1rem;
+}
+
+.steal-head h3 {
+    margin: 0;
+    font-size: 1.45rem;
+}
+
+.steal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+}
+
+.steal-card {
+    padding: 1.25rem;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.steal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.steal-card h4 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.steal-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.5;
+}
+
+/* Triage widget */
+.triage-box {
+    margin: 2rem 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: 22px;
+    border: 1px solid rgba(192, 132, 252, 0.25);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.triage-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.triage-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.triage-result {
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.triage-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: #e9d5ff;
+    margin-bottom: 0.6rem;
+}
+
+.triage-cause {
+    margin: 0 0 0.6rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.92rem;
+}
+
+.triage-steps {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.88rem;
+}
+
+.triage-steps li {
+    margin-bottom: 0.35rem;
+}

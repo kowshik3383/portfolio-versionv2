@@ -24,13 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         };
     }
 
-    const canonicalUrl = `https://kowshik-valipireddy.pages.dev/blog/${post.slug}`;
+    const canonicalUrl = `https://kowshikvalipireddy.site/blog/${post.slug}`;
 
     return {
         title: `${post.metaTitle} | Kowshik Valipireddy`,
         description: post.metaDescription,
-        keywords: post.keywords,
-        authors: [{ name: post.author.name, url: 'https://kowshik-valipireddy.pages.dev' }],
+        authors: [{ name: post.author.name, url: 'https://kowshikvalipireddy.site' }],
         creator: post.author.name,
         publisher: post.author.name,
         alternates: {
@@ -82,7 +81,7 @@ export default async function BlogPostPage({ params }: Props) {
         '@graph': [
             {
                 '@type': 'BlogPosting',
-                '@id': `https://kowshik-valipireddy.pages.dev/blog/${post.slug}#article`,
+                '@id': `https://kowshikvalipireddy.site/blog/${post.slug}#article`,
                 headline: post.title,
                 description: post.metaDescription,
                 image: [post.coverImage],
@@ -92,42 +91,41 @@ export default async function BlogPostPage({ params }: Props) {
                     '@type': 'Person',
                     name: post.author.name,
                     jobTitle: post.author.role,
-                    url: 'https://kowshik-valipireddy.pages.dev',
+                    url: 'https://kowshikvalipireddy.site',
                 },
                 publisher: {
                     '@type': 'Person',
                     name: 'Kowshik Valipireddy',
-                    url: 'https://kowshik-valipireddy.pages.dev',
+                    url: 'https://kowshikvalipireddy.site',
                 },
                 mainEntityOfPage: {
                     '@type': 'WebPage',
-                    '@id': `https://kowshik-valipireddy.pages.dev/blog/${post.slug}`,
+                    '@id': `https://kowshikvalipireddy.site/blog/${post.slug}`,
                 },
-                keywords: post.keywords.join(', '),
                 articleSection: post.category,
                 wordCount: post.content.split(/\s+/).length,
             },
             {
                 '@type': 'BreadcrumbList',
-                '@id': `https://kowshik-valipireddy.pages.dev/blog/${post.slug}#breadcrumb`,
+                '@id': `https://kowshikvalipireddy.site/blog/${post.slug}#breadcrumb`,
                 itemListElement: [
                     {
                         '@type': 'ListItem',
                         position: 1,
                         name: 'Home',
-                        item: 'https://kowshik-valipireddy.pages.dev',
+                        item: 'https://kowshikvalipireddy.site',
                     },
                     {
                         '@type': 'ListItem',
                         position: 2,
                         name: 'Blog',
-                        item: 'https://kowshik-valipireddy.pages.dev/blog',
+                        item: 'https://kowshikvalipireddy.site/blog',
                     },
                     {
                         '@type': 'ListItem',
                         position: 3,
                         name: post.title,
-                        item: `https://kowshik-valipireddy.pages.dev/blog/${post.slug}`,
+                        item: `https://kowshikvalipireddy.site/blog/${post.slug}`,
                     },
                 ],
             },

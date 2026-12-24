@@ -770,11 +770,143 @@ filter.connect(audioCtx.destination);</code></pre>
 <p class="mb-6 leading-relaxed">Integrate LLM tool calling, structured Zod schemas, speech-to-text pipelines, Docker containerization, and automated GitHub Actions CI/CD deployments to global CDNs like Cloudflare Pages.</p>
         `,
     },
+    {
+        slug: 'convert-svg-to-react-native',
+        title: 'How to Convert SVG to React Native Components',
+        metaTitle: 'Convert SVG to React Native Components | react-native-svg',
+        metaDescription: 'Convert any SVG into a React Native component with react-native-svg: a client-side parser, SVG-to-prop mapping, and TSX/JSX generation — no build step required.',
+        excerpt: 'Convert any SVG into a React Native component in seconds. A practical guide to the client-side SVG-to-react-native-svg converter: DOM parsing, prop normalization, TSX/JSX generation, and what react-native-svg props map to.',
+        coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&auto=format&fit=crop&q=80',
+        publishedAt: '2026-02-27T00:00:00Z',
+        updatedAt: '2026-02-28T00:00:00Z',
+        readingTime: '6 min read',
+        category: 'Mobile Engineering',
+        featured: false,
+        author: DEFAULT_AUTHOR,
+        tags: ['React Native', 'SVG', 'react-native-svg', 'TypeScript', 'Mobile', 'Tools'],
+        keywords: [
+            'convert svg to react native',
+            'svg to react-native-svg',
+            'react native svg components typescript',
+            'react-native-svg prop mapping',
+            'Kowshik Valipireddy mobile engineering',
+        ],
+        relatedProjectSlug: undefined,
+        relatedProjectTitle: undefined,
+        relatedProjectDescription: undefined,
+        tableOfContents: [
+            { id: 'what-the-svg-to-react-native-converter-does', title: 'What the SVG → React Native Converter Does', level: 2 },
+            { id: 'how-to-use-the-converter', title: 'How to Use the Converter', level: 2 },
+            { id: 'svg-to-react-native-svg-prop-mapping', title: 'SVG → react-native-svg Prop Mapping', level: 2 },
+            { id: 'real-example-svg-to-tsx-conversion', title: 'Real Example: SVG to TSX Conversion', level: 2 },
+            { id: 'how-the-converter-works-under-the-hood', title: 'How the Converter Works Under the Hood', level: 2 },
+            { id: 'limitations-and-what-is-not-supported', title: 'Limitations and What Is Not Supported', level: 2 },
+            { id: 'faq', title: 'FAQ', level: 2 },
+        ],
+        content: `
+<p class="lead text-xl text-muted-foreground font-light leading-relaxed mb-8">Shipping icons and illustrations from Figma or the web into a React Native app usually means redrawing them by hand or fighting opaque CLI transforms. I built a small, client-side SVG → React Native converter that turns any SVG markup into <strong>react-native-svg</strong> TSX/JSX components in the browser — no server, no build step, and nothing to install.</p>
+
+<p class="mb-6 leading-relaxed">You can try it at <a href="/tools/svg-to-react-native" class="text-[#0064E0] underline underline-offset-2 hover:text-[#0052B3]">/tools/svg-to-react-native</a>.</p>
+
+<h2 id="what-the-svg-to-react-native-converter-does" class="text-3xl font-anton mt-12 mb-6 tracking-tight text-white">1. What the converter does</h2>
+<p class="mb-6 leading-relaxed">The tool at <code>/tools/svg-to-react-native</code> converts an SVG string into a React Native component using <code>react-native-svg</code> primitives (<code>Svg</code>, <code>Rect</code>, <code>Circle</code>, <code>Path</code>, <code>LinearGradient</code>, <code>RadialGradient</code>, <code>Stop</code>, <code>G</code>, <code>Defs</code>, and more). You paste or upload an SVG, choose TypeScript or JavaScript output, preview the generated component, then copy or download it.</p>
+<ul class="list-disc pl-6 space-y-2 mb-6 text-foreground/90">
+<li><strong>Client-side only:</strong> parsing and code generation happen entirely in the browser — your SVG never leaves your machine.</li>
+<li><strong>TS or JS:</strong> toggle between <code>.tsx</code> (with <code>JSX.Element</code> return type) and <code>.jsx</code> output.</li>
+<li><strong>Copy / download:</strong> one-click copy to clipboard or download the generated file.</li>
+</ul>
+
+<h2 id="how-to-use-the-converter" class="text-3xl font-anton mt-12 mb-6 tracking-tight text-white">2. How to use the tool</h2>
+<ol class="list-decimal pl-6 space-y-2 mb-6 text-foreground/90">
+<li>Open <a href="/tools/svg-to-react-native" class="text-[#0064E0] underline underline-offset-2">/tools/svg-to-react-native</a>.</li>
+<li>Paste SVG markup into the input area, or upload an <code>.svg</code> file.</li>
+<li>Pick the output language: <code>TSX</code> or <code>JSX</code>.</li>
+<li>Preview the generated <code>react-native-svg</code> component instantly.</li>
+<li>Click <strong>Copy</strong> to copy the code, or <strong>Download</strong> to save it as <code>Component.tsx</code> / <code>Component.jsx</code>.</li>
+</ol>
+
+<h2 id="svg-to-react-native-svg-prop-mapping" class="text-3xl font-anton mt-12 mb-6 tracking-tight text-white">3. SVG → react-native-svg prop mapping</h2>
+<p class="mb-6 leading-relaxed">SVG attribute names are normalized to <code>react-native-svg</code> props. Hyphenated attributes become camelCase, and a small override map handles names that do not map directly:</p>
+<pre class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-sm text-primary mb-6 overflow-x-auto"><code>const SVG_ATTR_TO_RN_PROP: Record&lt;string, string&gt; = {
+    'stroke-width': 'strokeWidth',
+    'stop-color': 'stopColor',
+    'stop-opacity': 'stopOpacity',
+    'xlink:href': 'href',
+};</code></pre>
+<ul class="list-disc pl-6 space-y-2 mb-6 text-foreground/90">
+<li><code>stroke-width</code> → <code>strokeWidth</code></li>
+<li><code>stop-color</code> → <code>stopColor</code>, <code>stop-opacity</code> → <code>stopOpacity</code></li>
+<li><code>xlink:href</code> → <code>href</code></li>
+<li>Everything else (<code>fill</code>, <code>stroke</code>, <code>opacity</code>, <code>transform</code>, <code>d</code>, <code>points</code>, <code>viewBox</code>, <code>rx</code>/<code>ry</code>, <code>cx</code>/<code>cy</code>/<code>r</code>, …) is camelCased and passed through only if it is a known prop.</li>
+</ul>
+
+<h2 id="real-example-svg-to-tsx-conversion" class="text-3xl font-anton mt-12 mb-6 tracking-tight text-white">4. Real example: SVG to TSX conversion</h2>
+<p class="mb-6 leading-relaxed">Given this SVG:</p>
+<pre class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-sm text-primary mb-6 overflow-x-auto"><code>&lt;svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"&gt;
+  &lt;rect x="10" y="10" width="180" height="180" rx="12" fill="#0064E0" /&gt;
+  &lt;circle cx="100" cy="100" r="40" fill="white" stroke="black" stroke-width="2" /&gt;
+&lt;/svg&gt;</code></pre>
+<p class="mb-6 leading-relaxed">The converter emits this TSX, matching the output format of the project's real <code>lib/svg-to-rn.ts</code>:</p>
+<pre class="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-sm text-primary mb-6 overflow-x-auto"><code>import { Svg } from 'react-native-svg';
+
+export default function SvgComponent(): JSX.Element {
+  return (
+    &lt;Svg width={200} height={200} viewBox={"0 0 200 200"}&gt;
+      &lt;Rect x={10} y={10} width={180} height={180} rx={12} fill={"#0064E0"} /&gt;
+      &lt;Circle cx={100} cy={100} r={40} fill={"white"} stroke={"black"} strokeWidth={2} /&gt;
+    &lt;/Svg&gt;
+  );
+}</code></pre>
+<p class="mb-6 leading-relaxed">Numeric values (<code>width</code>, <code>height</code>, <code>x</code>, <code>y</code>, <code>rx</code>, <code>strokeWidth</code>) are emitted as raw JSX numbers; strings are wrapped in quotes and escaped. If the SVG is missing <code>width</code> or <code>height</code>, the converter defaults both to <code>100</code> so the component renders at a sensible size in React Native.</p>
+
+<h2 id="how-the-converter-works-under-the-hood" class="text-3xl font-anton mt-12 mb-6 tracking-tight text-white">5. How the converter works under the hood</h2>
+<p class="mb-6 leading-relaxed">The conversion pipeline in <code>lib/svg-to-rn.ts</code> has four steps:</p>
+<ol class="list-decimal pl-6 space-y-2 mb-6 text-foreground/90">
+<li><strong>Parse:</strong> the SVG string is parsed with <code>new DOMParser().parseFromString(svg, 'image/svg+xml')</code>, falling back to <code>text/xml</code>. Self-closing roots are normalized so jsdom does not emit a parser error.</li>
+<li><strong>Map tags:</strong> each element is translated through <code>SVG_TO_RN_TAG</code> (<code>svg</code> → <code>Svg</code>, <code>rect</code> → <code>Rect</code>, <code>circle</code> → <code>Circle</code>, <code>path</code> → <code>Path</code>, <code>g</code> → <code>G</code>, <code>linearGradient</code> → <code>LinearGradient</code>, …). Unknown tags are skipped.</li>
+<li><strong>Normalize props:</strong> attributes run through <code>normalizeProp()</code>, which checks the override map, camelCases the name, and verifies it against <code>KNOWN_PROPS</code>. Unknown props are dropped.</li>
+<li><strong>Serialize:</strong> the element tree is rendered to TSX/JSX via <code>serializeElement()</code>, wrapped in the component header (<code>import { Svg } from 'react-native-svg'</code> plus a default export) produced by <code>generateRnCode()</code>.</li>
+</ol>
+<p class="mb-6 leading-relaxed">The entry point is <code>convertSvg(svg, lang)</code>, which returns <code>{ code, error }</code>, so invalid input yields a friendly error instead of a crash.</p>
+
+<h2 id="limitations-and-what-is-not-supported" class="text-3xl font-anton mt-12 mb-6 tracking-tight text-white">6. Limitations</h2>
+<ul class="list-disc pl-6 space-y-2 mb-6 text-foreground/90">
+<li><strong>Client-side only:</strong> there is no server component or API route; everything runs in the browser.</li>
+<li><strong>No scripts executed:</strong> <code>&lt;script&gt;</code> blocks inside an SVG are never evaluated — only elements and attributes are converted.</li>
+<li><strong>Unknown tags are dropped:</strong> SVG elements without a <code>react-native-svg</code> equivalent are silently skipped.</li>
+<li><strong>No CSS:</strong> external stylesheets and <code>&lt;style&gt;</code> blocks are not converted; inline <code>fill</code>, <code>stroke</code>, and <code>opacity</code> attributes map to props instead.</li>
+<li><strong>No SMIL animation:</strong> <code>&lt;animate&gt;</code> and related elements are not supported.</li>
+</ul>
+
+<h2 id="faq" class="text-3xl font-anton mt-12 mb-6 tracking-tight text-white">7. FAQ</h2>
+<ul class="list-disc pl-6 space-y-2 mb-6 text-foreground/90">
+<li><strong>Do I need to install anything?</strong> No. The converter runs in the browser; you only need <code>react-native-svg</code> in your own React Native project to render the output.</li>
+<li><strong>Can I use the output in Expo?</strong> Yes — <code>react-native-svg</code> works in Expo and bare React Native projects.</li>
+<li><strong>Which SVG features are supported?</strong> Basic shapes (<code>rect</code>, <code>circle</code>, <code>ellipse</code>, <code>line</code>, <code>polyline</code>, <code>polygon</code>, <code>path</code>), groups (<code>g</code>), gradients (<code>linearGradient</code>, <code>radialGradient</code>, <code>stop</code>), <code>defs</code>, and <code>use</code>.</li>
+<li><strong>Is my SVG uploaded anywhere?</strong> No — parsing happens entirely client-side.</li>
+</ul>
+
+<p class="mb-8 leading-relaxed">TODO: Kowshik add your experience here — how this converter came about, which project it was built for, and any production war stories (icon migration, designer handoff, bundle size trade-offs).</p>
+        `,
+    },
 ];
+
+const BEST_BLOG_SLUGS = new Set([
+    'mastering-gsap-nextjs-scroll-animations',
+    'how-i-built-figma-to-code-plugin',
+    'architecting-realtime-voice-ai-interviewer',
+    'zero-knowledge-ai-tactile-journal',
+    'react-native-production-mobile-architecture',
+    'convert-svg-to-react-native',
+]);
+
+export const CURATED_BLOG_POSTS: IBlogPost[] = BLOG_POSTS.filter((post) =>
+    BEST_BLOG_SLUGS.has(post.slug)
+);
 
 // Helper Functions
 export const getAllBlogs = (): IBlogPost[] => {
-    return BLOG_POSTS.sort(
+    return [...CURATED_BLOG_POSTS].sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     );
 };
@@ -784,14 +916,14 @@ export const getFeaturedBlogs = (): IBlogPost[] => {
 };
 
 export const getBlogBySlug = (slug: string): IBlogPost | undefined => {
-    return BLOG_POSTS.find((post) => post.slug === slug);
+    return CURATED_BLOG_POSTS.find((post) => post.slug === slug);
 };
 
 export const getRelatedBlogs = (currentSlug: string, limit = 3): IBlogPost[] => {
     const currentPost = getBlogBySlug(currentSlug);
     if (!currentPost) return [];
 
-    return BLOG_POSTS.filter((post) => post.slug !== currentSlug)
+    return CURATED_BLOG_POSTS.filter((post) => post.slug !== currentSlug)
         .map((post) => {
             let score = 0;
             if (post.category === currentPost.category) score += 3;
@@ -806,7 +938,7 @@ export const getRelatedBlogs = (currentSlug: string, limit = 3): IBlogPost[] => 
 
 export const getAllCategories = (): { name: string; count: number }[] => {
     const counts: Record<string, number> = {};
-    BLOG_POSTS.forEach((post) => {
+    CURATED_BLOG_POSTS.forEach((post) => {
         counts[post.category] = (counts[post.category] || 0) + 1;
     });
     return Object.entries(counts).map(([name, count]) => ({ name, count }));
@@ -814,7 +946,7 @@ export const getAllCategories = (): { name: string; count: number }[] => {
 
 export const getAllTags = (): { name: string; count: number }[] => {
     const counts: Record<string, number> = {};
-    BLOG_POSTS.forEach((post) => {
+    CURATED_BLOG_POSTS.forEach((post) => {
         post.tags.forEach((tag) => {
             counts[tag] = (counts[tag] || 0) + 1;
         });

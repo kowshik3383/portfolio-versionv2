@@ -13,7 +13,7 @@ export default function HomeMotion() {
         const stick = pin?.querySelector<HTMLElement>('.stick');
         const blob = pin?.querySelector<HTMLElement>('.blob');
         const message = pin?.querySelector<HTMLElement>('.bt');
-        if (!home || !pin || !stick || !blob || !message) return;
+        if (!home) return;
 
         const reducedMotion = window.matchMedia(
             '(prefers-reduced-motion: reduce)',
@@ -24,7 +24,7 @@ export default function HomeMotion() {
         );
         const marquees = home.querySelectorAll<HTMLElement>('.mq');
         const cards = home.querySelectorAll<HTMLElement>('[data-px]');
-        const facts = pin.querySelectorAll<HTMLElement>('.gl');
+        const facts = pin?.querySelectorAll<HTMLElement>('.gl') ?? [];
         const counters = home.querySelectorAll<HTMLElement>('[data-n]');
         const animations = new Set<number>();
         let frame = 0;

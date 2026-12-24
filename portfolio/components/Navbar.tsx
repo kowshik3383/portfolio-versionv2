@@ -13,6 +13,7 @@ const NAV_LINKS = [
     { name: 'Stack', url: '/#my-stack' },
     { name: 'Experience', url: '/#my-experience' },
     { name: 'Projects', url: '/#selected-projects' },
+    { name: 'Tools', url: '/tools' },
     { name: 'Terminal', url: '/#engineering-benchmarks' },
     { name: 'Blog', url: '/blog' },
 ];
