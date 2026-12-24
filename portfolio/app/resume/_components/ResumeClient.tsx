@@ -145,13 +145,13 @@ export default function ResumeClient() {
                         {/* Contact Bar 2 */}
                         <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-[10px] text-[#52525b]">
                             <a
-                                href="https://kowshik-valipireddy.pages.dev"
+                                href="https://kowshikvalipireddy.site"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-1 hover:text-[#09090b] transition-colors"
                             >
                                 <Globe size={11} className="text-[#71717a]" />
-                                <span>kowshik-valipireddy.pages.dev</span>
+                                <span>kowshikvalipireddy.site</span>
                             </a>
                             <span className="text-[#a1a1aa] hidden sm:inline">·</span>
                             <a

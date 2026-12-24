@@ -44,25 +44,46 @@ function LocalTime() {
     return <span className="big">{time}</span>;
 }
 
-function ProjectForm() {
-    function sendRequest(event: FormEvent<HTMLFormElement>) {
+function ContactForm() {
+    const [status, setStatus] = useState<string | null>(null);
+
+    async function sendRequest(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
-        const subject = encodeURIComponent(
-            `Project request from ${form.get('n')}`,
-        );
-        const body = encodeURIComponent(
-            `${form.get('m')}\n\n${form.get('n')} (${form.get('e')})`,
-        );
+        const name = String(form.get('n') || '');
+        const email = String(form.get('e') || '');
+        const message = String(form.get('m') || '');
+        const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
+        if (endpoint) {
+            try {
+                setStatus('Sending…');
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, message }),
+                });
+                if (res.ok) {
+                    setStatus('Message sent. I will reply soon.');
+                    event.currentTarget.reset();
+                    return;
+                }
+            } catch {
+                // Fall back to mailto below
+            }
+        }
+
+        const subject = encodeURIComponent(`Project inquiry from ${name}`);
+        const body = encodeURIComponent(`${message}\n\n${name} (${email})`);
         window.location.href = `mailto:${GENERAL_INFO.email}?subject=${subject}&body=${body}`;
+        setStatus('Opened your email client with the message pre-filled.');
     }
 
     return (
         <form className="gc form" onSubmit={sendRequest}>
             <Glow />
             <h2>
-                Let’s build something exceptional.{' '}
+                Let’s work together.{' '}
                 <span>
                     Tell me about your web or React Native project and I’ll get
                     back to you soon.
@@ -89,18 +110,19 @@ function ProjectForm() {
                     />
                 </label>
                 <label className="w">
-                    What are you building?
+                    Message
                     <textarea
                         name="m"
                         rows={2}
-                        placeholder="Describe the project"
+                        placeholder="What are you building?"
                     />
                 </label>
             </div>
             <div className="send">
                 <button className="ghost" type="submit">
-                    Send a request ↗
+                    Get in touch ↗
                 </button>
+                {status && <p className="scope-status">{status}</p>}
             </div>
         </form>
     );
@@ -145,9 +167,15 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                 <Link className="logo" href={isHome ? '#top' : '/'}>
                     <b aria-hidden="true">K</b>Kowshik
                 </Link>
-                <Link className="btn" href={isHome ? '#contact' : '/#contact'}>
-                    Contact me
-                </Link>
+                <div className="nav-links">
+                    <Link href={isHome ? '#work' : '/#work'}>Work</Link>
+                    <Link href="/lab">Lab</Link>
+                    <Link href="/blog">Articles</Link>
+                    <Link href="/resume">Resume</Link>
+                    <Link className="btn" href={isHome ? '#contact' : '/#contact'}>
+                        Get in touch
+                    </Link>
+                </div>
             </nav>
             <main id="top">{children}</main>
             <section
@@ -176,7 +204,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                                 ))}
                             </div>
                         </div>
-                        <ProjectForm />
+                        <ContactForm />
                     </>
                 )}
                 <footer className="site-footer">

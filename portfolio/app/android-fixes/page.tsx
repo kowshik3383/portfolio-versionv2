@@ -4,6 +4,8 @@ import { Glow } from '@/components/portfolio/Design';
 import { GENERAL_INFO } from '@/lib/data';
 import { ArrowUpRight, Keyboard, Smartphone, Terminal } from 'lucide-react';
 import KeyboardFixDemo from './KeyboardFixDemo';
+import AppTriageWidget from '@/components/lab/AppTriageWidget';
+import '../lab/lab.css';
 import styles from './android-fixes.module.css';
 
 const description =
@@ -12,11 +14,11 @@ const description =
 export const metadata: Metadata = {
     title: 'React Native Android Bug Fixes',
     description,
-    alternates: { canonical: '/android-fixes' },
+    alternates: { canonical: 'https://kowshikvalipireddy.site/android-fixes' },
     openGraph: {
         title: 'React Native Android Bug Fixes',
         description,
-        url: '/android-fixes',
+        url: 'https://kowshikvalipireddy.site/android-fixes',
     },
 };
 
@@ -107,6 +109,7 @@ export default function AndroidFixesPage() {
                         </p>
                     </article>
                 </section>
+                <AppTriageWidget />
                 <section className="gc service-process">
                     <Glow />
                     <div>

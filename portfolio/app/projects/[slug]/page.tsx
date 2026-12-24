@@ -22,21 +22,13 @@ export const generateMetadata = async ({
         };
     }
 
-    const canonicalUrl = `https://kowshik-valipireddy.pages.dev/projects/${project.slug}`;
+    const canonicalUrl = `https://kowshikvalipireddy.site/projects/${project.slug}`;
     const ogImage = project.thumbnail || project.images?.[0] || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80';
 
     return {
         title: `${project.title} - ${project.techStack.slice(0, 3).join(', ')} | Case Study by Kowshik Valipireddy`,
         description: project.details?.overview || project.description,
-        keywords: [
-            ...project.techStack,
-            project.title,
-            'Kowshik Valipireddy',
-            'Full Stack Portfolio',
-            'Web Development Case Study',
-            'Software Engineer Project',
-        ],
-        authors: [{ name: 'Kowshik Valipireddy', url: 'https://kowshik-valipireddy.pages.dev' }],
+        authors: [{ name: 'Kowshik Valipireddy', url: 'https://kowshikvalipireddy.site' }],
         creator: 'Kowshik Valipireddy',
         publisher: 'Kowshik Valipireddy',
         alternates: {
@@ -83,12 +75,12 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
         description: project.details?.overview || project.description,
         applicationCategory: 'WebApplication',
         operatingSystem: 'Any',
-        url: `https://kowshik-valipireddy.pages.dev/projects/${project.slug}`,
+        url: `https://kowshikvalipireddy.site/projects/${project.slug}`,
         image: project.thumbnail || project.images?.[0],
         author: {
             '@type': 'Person',
             name: 'Kowshik Valipireddy',
-            url: 'https://kowshik-valipireddy.pages.dev',
+            url: 'https://kowshikvalipireddy.site',
         },
         creator: {
             '@type': 'Person',

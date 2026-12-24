@@ -75,7 +75,7 @@ export default function BlogPostClient({ post, relatedPosts }: Props) {
     }
 
     const url = encodeURIComponent(
-        `https://kowshik-valipireddy.pages.dev/blog/${post.slug}`,
+        `https://kowshikvalipireddy.site/blog/${post.slug}`,
     );
 
     return (

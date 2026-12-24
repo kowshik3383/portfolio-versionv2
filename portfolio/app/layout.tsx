@@ -32,48 +32,25 @@ export const metadata: Metadata = {
     },
     description:
         'Official portfolio & engineering blog of Kowshik Valipireddy. Full Stack Developer, React Native Mobile Engineer, and AI Solutions Specialist specializing in Next.js, React, React Native (iOS & Android), TypeScript, Node.js, and high-performance cross-platform apps.',
-    keywords: [
-        'Kowshik',
-        'Valipireddy',
-        'Kowshik Valipireddy',
-        'kowshik valipireddy',
-        'Kowshik Developer',
-        'Valipireddy Developer',
-        'Kowshik Portfolio',
-        'Valipireddy Portfolio',
-        'Kowshik Valipireddy Portfolio',
-        'React Native Engineer',
-        'React Native Developer Kowshik',
-        'Mobile App Developer Kowshik',
-        'Cross Platform Mobile Developer',
-        'Full Stack Engineer Kowshik',
-        'Frontend Developer Kowshik Valipireddy',
-        'Next.js React Developer Kowshik',
-        'React Native Expo Developer',
-        'iOS Android Developer Kowshik',
-        'Kowshik AI Engineer',
-        'kowshik3383',
-        'Kowshik Software Engineer',
-    ],
     authors: [
         {
             name: 'Kowshik Valipireddy',
-            url: 'https://kowshik-valipireddy.pages.dev',
+            url: 'https://kowshikvalipireddy.site',
         },
         { name: 'Kowshik' },
         { name: 'Valipireddy' },
     ],
     creator: 'Kowshik Valipireddy',
     publisher: 'Kowshik Valipireddy',
-    metadataBase: new URL('https://kowshik-valipireddy.pages.dev'),
+    metadataBase: new URL('https://kowshikvalipireddy.site'),
     alternates: {
-        canonical: 'https://kowshik-valipireddy.pages.dev',
+        canonical: 'https://kowshikvalipireddy.site',
     },
     openGraph: {
         title: 'Kowshik Valipireddy | Full Stack & React Native Mobile Engineer',
         description:
             'Official portfolio and engineering blog of Kowshik Valipireddy. Explore featured web & mobile projects, technical articles, and AI workflows.',
-        url: 'https://kowshik-valipireddy.pages.dev',
+        url: 'https://kowshikvalipireddy.site',
         siteName: 'Kowshik Valipireddy Portfolio',
         type: 'website',
         locale: 'en_US',
@@ -122,7 +99,7 @@ export default function RootLayout({
         '@graph': [
             {
                 '@type': 'Person',
-                '@id': 'https://kowshik-valipireddy.pages.dev/#person',
+                '@id': 'https://kowshikvalipireddy.site/#person',
                 name: 'Kowshik Valipireddy',
                 alternateName: [
                     'Kowshik',
@@ -135,7 +112,7 @@ export default function RootLayout({
                 ],
                 givenName: 'Kowshik',
                 familyName: 'Valipireddy',
-                url: 'https://kowshik-valipireddy.pages.dev',
+                url: 'https://kowshikvalipireddy.site',
                 image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3iU7_eaFHg4VstsVmXTGALCaWwVpFs7ewYduzp1K4n94mvB1MeDC4wkA&s=10',
                 jobTitle: 'Full Stack Developer & React Native Mobile Engineer',
                 description:
@@ -164,8 +141,8 @@ export default function RootLayout({
             },
             {
                 '@type': 'WebSite',
-                '@id': 'https://kowshik-valipireddy.pages.dev/#website',
-                url: 'https://kowshik-valipireddy.pages.dev',
+                '@id': 'https://kowshikvalipireddy.site/#website',
+                url: 'https://kowshikvalipireddy.site',
                 name: 'Kowshik Valipireddy - Official Portfolio & Blog',
                 alternateName: [
                     'Kowshik Portfolio',
@@ -173,7 +150,7 @@ export default function RootLayout({
                     'Kowshik Valipireddy Website',
                 ],
                 publisher: {
-                    '@id': 'https://kowshik-valipireddy.pages.dev/#person',
+                    '@id': 'https://kowshikvalipireddy.site/#person',
                 },
             },
         ],
