@@ -14,16 +14,21 @@ export default function ProjectDetails({ project }: { project: IProject }) {
                     Case study{project.year ? ` / ${project.year}` : ''}
                 </p>
                 <div className="editorial-actions">
-                    {targetUrl && (
-                        <a
-                            className="btn"
-                            href={targetUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            Live preview ↗
-                        </a>
-                    )}
+                    {targetUrl &&
+                        (targetUrl.startsWith('/') ? (
+                            <Link className="btn" href={targetUrl}>
+                                Explore platform ↗
+                            </Link>
+                        ) : (
+                            <a
+                                className="btn"
+                                href={targetUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Live preview ↗
+                            </a>
+                        ))}
                     {project.sourceCode && (
                         <a
                             className="editorial-chip"

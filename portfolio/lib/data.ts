@@ -199,30 +199,6 @@ export const PROJECTS: IProject[] = [
         link: 'https://ai-interviewer-ten-delta.vercel.app/'
     },
     {
-        title: 'HealthTrack Analytics Platform',
-        slug: 'healthtrack-analytics-platform',
-        liveUrl: 'https://tracker-mocha-ten.vercel.app/',
-        year: 2025,
-        description: 'A full-stack health and fitness analytics dashboard featuring personalized onboarding, meal planning, hydration logs, sleep cadence, and interactive progress charts.',
-        techStack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Prisma ORM', 'PostgreSQL', 'Recharts', 'NextAuth'],
-        thumbnail: '/image (5).png',
-        longThumbnail: '/image (5).png',
-        images: ['/image (5).png'],
-        details: {
-            overview: "HealthTrack is a full-stack health and fitness management ecosystem built on Next.js 15 App Router and PostgreSQL. It empowers users to schedule workouts, monitor hydration levels, log daily meals, track sleep duration, and visualize fitness progress through responsive charts.",
-            features: [
-                "Multi-Step Onboarding Architecture: Intuitive 5-step guided setup (StepBasicInfo, StepActivity, StepTargets, StepReview, ProgressSidebar) calculating personalized BMR & macros.",
-                "Interactive Modal Logging Suite: Quick modals for AddMeal, LogExercise, LogWater, and guided ProductTour.",
-                "Comprehensive Health & Habit Tracking: Modules for analytics, calendar scheduling, hydration, workouts, meal planning, and sleep tracking.",
-                "PostgreSQL & Prisma Persistence: Type-safe database modeling for daily nutrition, fitness timeseries, and user goals.",
-                "Interactive Data Visualizations: Dynamic charts illustrating caloric deficits, macro splits, and weekly exercise frequency."
-            ],
-            challenges: "Handling multi-step state synchronization during user onboarding while calculating dynamic caloric targets and ensuring instant optimistic UI updates across diverse health logging categories.",
-            outcome: "Delivered a high-performance wellness dashboard with optimistic UI updates, cached timeseries queries, seamless mobile-responsive workflows, and complete daily health progress visibility."
-        },
-        link: 'https://tracker-mocha-ten.vercel.app/'
-    },
-    {
         title: 'Antique Journal - AI Tactile Sanctuary',
         slug: 'antique-journal-ai-sanctuary',
         liveUrl: 'https://antique-journal2.vercel.app/',
@@ -246,6 +222,36 @@ export const PROJECTS: IProject[] = [
             outcome: "Built a tranquil, deeply private digital sanctuary with lightning-fast semantic recall, serving as a lifelong archive for thoughtful writers."
         },
         link: 'https://antique-journal2.vercel.app/'
+    },
+    {
+        title: 'NagarSeva — Multi-Tenant Civic Grievance Platform',
+        slug: 'nagarseva',
+        liveUrl: '/nagarseva',
+        year: 2026,
+        role: 'Full Stack & React Native Engineer',
+        description: 'Multi-tenant civic grievance redressal and municipal operations suite serving Urun-Ishwarpur and Ashta Municipal Councils across Citizen and Official React Native (Expo SDK 58) mobile apps, a Next.js 16 Admin Portal, and a Node.js + Express + PostgreSQL REST API.',
+        techStack: ['React Native', 'Expo SDK 58', 'Next.js 16', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Redis', 'Firebase'],
+        thumbnail: '/projects/nagarseva/store/citizen-ashta/screen-1.png',
+        longThumbnail: '/projects/nagarseva/store/citizen-ashta/screen-1.png',
+        images: [
+            '/projects/nagarseva/store/citizen-ashta/screen-1.png',
+            '/projects/nagarseva/store/official-ashta/screen-1.png',
+            '/projects/nagarseva/store/official-urun/screen-1.png',
+            '/projects/nagarseva/store/citizen-urun/screen-1.png',
+        ],
+        details: {
+            overview: "NagarSeva bridges citizens and municipal administration across multiple jurisdictions (Urun-Ishwarpur and Ashta). Citizens lodge geotagged complaints with photos and track resolution in Marathi or English, while field officers and ward administrators manage assignments, proof uploads, and SLA escalations.",
+            features: [
+                "Citizen Mobile App (Expo / React Native): Mobile-OTP auth, 4-step bilingual (EN/MR) complaint registration with camera/gallery photos, GPS tagging, status stepper, resolution proof view, and 1–10 NPS rating.",
+                "Official Field Staff App (Expo / React Native): Department-filtered task queues, on-ground verification, resolution photo upload, remarks, and status transitions (Registered → Assigned → In-progress → Resolved).",
+                "Municipal Admin Panel (Next.js 16): Centralized dashboard for ward and chief officers with metrics, grievance reassignment, SLA escalation tracking, and master data management.",
+                "Multi-Tenant Backend (Express + Prisma + PostgreSQL): Tenant isolation via x-app-code (URUN / ASHTA), JWT RBAC, presigned S3/MinIO uploads, Redis caching, and Firebase push notifications.",
+                "Automated Store Builds: CI/CD pipelines producing signed Android AAB/APK and iOS builds for all four municipal app variants."
+            ],
+            challenges: "Isolating multi-tenant municipal data cleanly across four white-labeled mobile app builds (Citizen & Official for Urun-Ishwarpur and Ashta) while supporting offline-resilient photo compression and bilingual Marathi/English UX.",
+            outcome: "Shipped the monorepo platform with four production Android AAB/APK and iOS app variants prepared for Google Play and App Store Connect."
+        },
+        link: '/nagarseva'
     }
 ];
 
